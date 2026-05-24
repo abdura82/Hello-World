@@ -172,9 +172,11 @@ export default function MenuPage() {
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-border/40 backdrop-blur-xl bg-background/95">
         {/* Logo Banner */}
-        <div className="relative w-full bg-[#1a0a00] flex flex-col items-center justify-center py-8 px-6 overflow-hidden">
-          {/* Decorative background pattern */}
-          <div className="absolute inset-0 opacity-10" style={{backgroundImage: "repeating-linear-gradient(45deg, #C1440E 0px, #C1440E 1px, transparent 0px, transparent 50%)", backgroundSize: "20px 20px"}} />
+        <div className="relative w-full flex flex-col items-center justify-center py-8 px-6 overflow-hidden" style={{minHeight: "160px"}}>
+          {/* Background image */}
+          <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: "url('/images/banner-bg.png')"}} />
+          {/* Dark overlay */}
+          <div className="absolute inset-0 bg-[#1a0a00]/75" />
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C1440E]/60 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C1440E]/60 to-transparent" />
 
