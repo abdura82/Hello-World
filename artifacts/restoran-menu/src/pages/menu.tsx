@@ -193,17 +193,6 @@ export default function MenuPage() {
             <h1 className="font-serif text-3xl font-bold text-primary tracking-tight">Sofra</h1>
             <p className="text-muted-foreground text-sm mt-1 font-medium tracking-wide">Menü</p>
           </div>
-          <button 
-            onClick={() => setIsCartOpen(true)}
-            className="relative p-3 bg-secondary/50 hover:bg-secondary/80 text-foreground rounded-full transition-colors border border-border/50 shadow-sm"
-          >
-            <ShoppingBag className="w-5 h-5" />
-            {cartTotalItems > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-white text-[10px] font-bold flex items-center justify-center rounded-full">
-                {cartTotalItems}
-              </span>
-            )}
-          </button>
         </div>
 
         {/* Category Tabs */}
@@ -253,14 +242,6 @@ export default function MenuPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   
-                  <button
-                    onClick={() => toggleFavorite(item.id)}
-                    className="absolute top-2 right-2 p-2 bg-background/80 backdrop-blur-md rounded-full text-muted-foreground hover:text-red-500 transition-colors shadow-sm"
-                  >
-                    <Heart 
-                      className={cn("w-4 h-4 transition-transform active:scale-75", favorites.has(item.id) && "fill-red-500 text-red-500")} 
-                    />
-                  </button>
                 </div>
                 
                 <div className="p-3 flex flex-col flex-1">
@@ -287,92 +268,7 @@ export default function MenuPage() {
           <Bell className="w-5 h-5" />
           <span className="text-sm tracking-wide uppercase">Garson Çağır</span>
         </button>
-        {cartTotalItems > 0 && (
-          <button 
-            onClick={() => setIsCartOpen(true)}
-            className="pointer-events-auto flex-1 flex items-center justify-center gap-3 bg-primary text-white py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 hover:scale-[0.98] active:scale-95 transition-all"
-          >
-            <span className="text-sm tracking-wide uppercase">Sepet ({cartTotalItems})</span>
-          </button>
-        )}
       </div>
-
-      {/* Cart Drawer */}
-      <AnimatePresence>
-        {isCartOpen && (
-          <>
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsCartOpen(false)}
-              className="absolute inset-0 bg-black/60 z-40 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="absolute bottom-0 inset-x-0 bg-background rounded-t-3xl z-50 flex flex-col max-h-[85dvh]"
-            >
-              <div className="p-4 border-b border-border/40 flex justify-between items-center bg-background rounded-t-3xl sticky top-0">
-                <h2 className="font-serif text-xl font-bold text-foreground">Siparişiniz</h2>
-                <button onClick={() => setIsCartOpen(false)} className="p-2 bg-secondary rounded-full">
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                {Object.entries(cart).length === 0 ? (
-                  <div className="text-center py-8 text-muted-foreground">
-                    <ShoppingBag className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                    <p>Sepetiniz boş</p>
-                  </div>
-                ) : (
-                  Object.entries(cart).map(([id, qty]) => {
-                    const item = menuData.find(i => i.id === id);
-                    if (!item) return null;
-                    return (
-                      <div key={id} className="flex items-center gap-4 bg-card p-3 rounded-2xl border border-border/40">
-                        <img src={item.image} alt={getLocalized(item.name, lang)} className="w-16 h-16 rounded-xl object-cover" />
-                        <div className="flex-1">
-                          <h4 className="font-bold text-sm">{getLocalized(item.name, lang)}</h4>
-                          <p className="text-primary font-semibold text-sm">Br {item.price * qty}</p>
-                        </div>
-                        <div className="flex items-center gap-3 bg-secondary rounded-full p-1">
-                          <button onClick={() => removeFromCart(id)} className="w-7 h-7 rounded-full bg-background flex items-center justify-center shadow-sm">
-                            <Minus className="w-3 h-3" />
-                          </button>
-                          <span className="font-bold text-sm w-4 text-center">{qty}</span>
-                          <button onClick={() => addToCart(id)} className="w-7 h-7 rounded-full bg-background flex items-center justify-center shadow-sm">
-                            <Plus className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-              
-              {cartTotalItems > 0 && (
-                <div className="p-6 bg-background border-t border-border/40 sticky bottom-0">
-                  <div className="flex justify-between items-center mb-4">
-                    <span className="text-muted-foreground font-medium">Toplam</span>
-                    <span className="font-serif text-2xl font-bold text-foreground">Br {cartTotalPrice}</span>
-                  </div>
-                  <button 
-                    onClick={() => createOrder.mutate()}
-                    disabled={createOrder.isPending}
-                    className="w-full bg-primary text-white py-4 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 hover:scale-[0.98] active:scale-95 transition-all"
-                  >
-                    {createOrder.isPending ? "Sipariş İletiliyor..." : "Siparişi Onayla"}
-                  </button>
-                </div>
-              )}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
