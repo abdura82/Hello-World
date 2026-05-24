@@ -63,6 +63,7 @@ export default function MenuPage() {
   const [cart, setCart] = useState<Record<string, number>>({});
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [restaurantLogo] = useState<string | null>(() => { try { return localStorage.getItem("restaurant_logo"); } catch { return null; } });
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   
   const queryClient = useQueryClient();
 
@@ -199,16 +200,44 @@ export default function MenuPage() {
 
           {/* Language button */}
           <div className="absolute top-4 right-4">
-            <button
-              onClick={() => {
-                const order: Lang[] = ["tr", "en", "or", "am"];
-                setLang(order[(order.indexOf(lang) + 1) % order.length]);
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full text-xs font-bold uppercase text-white transition-colors"
-            >
-              <span className="w-4 text-center">{lang === "tr" ? "🇹🇷" : lang === "en" ? "🇬🇧" : lang === "or" ? "🇪🇹" : "🇪🇹"}</span>
-              <span>{lang}</span>
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => setLangMenuOpen(o => !o)}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full text-xs font-bold uppercase text-white transition-colors"
+              >
+                <span>{lang === "tr" ? "🇹🇷" : lang === "en" ? "🇬🇧" : "🇪🇹"}</span>
+                <span>{lang.toUpperCase()}</span>
+                <span className="text-white/60 text-[10px]">▾</span>
+              </button>
+              {langMenuOpen && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setLangMenuOpen(false)} />
+                  <div className="absolute right-0 top-9 z-50 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden w-44 py-1">
+                    {([
+                      { code: "tr", flag: "🇹🇷", label: "Türkçe" },
+                      { code: "en", flag: "🇬🇧", label: "English" },
+                      { code: "or", flag: "🇪🇹", label: "Afaan Oromoo" },
+                      { code: "am", flag: "🇪🇹", label: "አማርኛ" },
+                    ] as { code: Lang; flag: string; label: string }[]).map(({ code, flag, label }) => (
+                      <button
+                        key={code}
+                        onClick={() => { setLang(code); setLangMenuOpen(false); }}
+                        className={cn(
+                          "w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors",
+                          lang === code
+                            ? "bg-primary/10 text-primary font-semibold"
+                            : "text-slate-700 hover:bg-slate-50"
+                        )}
+                      >
+                        <span className="text-base">{flag}</span>
+                        <span className="flex-1 text-left">{label}</span>
+                        {lang === code && <span className="text-primary text-xs">✓</span>}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
