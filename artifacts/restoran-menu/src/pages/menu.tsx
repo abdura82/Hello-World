@@ -62,6 +62,7 @@ export default function MenuPage() {
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [cart, setCart] = useState<Record<string, number>>({});
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [restaurantLogo] = useState<string | null>(() => { try { return localStorage.getItem("restaurant_logo"); } catch { return null; } });
   
   const queryClient = useQueryClient();
 
@@ -182,6 +183,13 @@ export default function MenuPage() {
 
           {/* Arabic top label */}
           <p className="relative text-[#C1440E]/80 text-[10px] tracking-[0.35em] font-bold mb-1">مطعم</p>
+
+          {/* Logo image (if uploaded) */}
+          {restaurantLogo && (
+            <div className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-[#C1440E]/40 shadow-lg mb-2 bg-white/5">
+              <img src={restaurantLogo} alt="Restoran Logosu" className="w-full h-full object-contain p-1" />
+            </div>
+          )}
 
           {/* Restaurant name */}
           <h1 className="relative font-serif text-3xl font-bold text-white tracking-[0.15em] uppercase drop-shadow-lg">AL-RISALA</h1>
