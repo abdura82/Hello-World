@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Warm Terracotta and Cream Theme */
+  --background: 40 33% 96%; /* Deep cream */
+  --foreground: 20 20% 20%; /* Charcoal */
+  --border: 30 15% 85%;
+  
+  --card: 40 33% 98%;
+  --card-foreground: 20 20% 20%;
+  --card-border: 30 15% 85%;
+
+  --popover: 40 33% 98%;
+  --popover-foreground: 20 20% 20%;
+  --popover-border: 30 15% 85%;
+
+  --primary: 15 65% 50%; /* Terracotta */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 35 30% 85%; /* Soft beige */
+  --secondary-foreground: 20 20% 20%;
+
+  --muted: 35 20% 90%;
+  --muted-foreground: 25 15% 45%;
+
+  --accent: 15 75% 40%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 30 15% 85%;
+  --ring: 15 65% 50%;
+
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Playfair Display', serif;
+  --app-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 20 15% 12%; 
+  --foreground: 40 33% 96%;
+  --border: 20 10% 25%;
+  
+  --card: 20 15% 15%;
+  --card-foreground: 40 33% 96%;
+  --card-border: 20 10% 25%;
+
+  --popover: 20 15% 15%;
+  --popover-foreground: 40 33% 96%;
+  --popover-border: 20 10% 25%;
+
+  --primary: 15 65% 50%;
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 20 10% 25%;
+  --secondary-foreground: 40 33% 96%;
+
+  --muted: 20 10% 20%;
+  --muted-foreground: 30 10% 70%;
+
+  --accent: 15 65% 50%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 20 10% 25%;
+  --ring: 15 65% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
