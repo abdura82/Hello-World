@@ -216,18 +216,13 @@ export default function MenuPage() {
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
                 className={cn(
-                  "snap-start relative px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 flex-shrink-0 flex items-center gap-2",
-                  isActive ? "text-primary-foreground shadow-md shadow-primary/25" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                  "snap-start px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 flex-shrink-0",
+                  isActive
+                    ? "bg-primary text-white shadow-md shadow-primary/30"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                 )}
               >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute inset-0 bg-primary rounded-full -z-10"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-                <span>{getLocalized(category.name, lang)}</span>
+                {getLocalized(category.name, lang)}
               </button>
             );
           })}
