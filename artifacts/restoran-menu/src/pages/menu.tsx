@@ -268,14 +268,8 @@ export default function MenuPage() {
                   <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2 flex-1 mb-2">
                     {getLocalized(item.description, lang)}
                   </p>
-                  <div className="mt-auto flex items-center justify-between">
-                    <span className="font-semibold text-primary">Br {item.price}</span>
-                    <button 
-                      onClick={() => addToCart(item.id)}
-                      className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors"
-                    >
-                      <Plus className="w-4 h-4" />
-                    </button>
+                  <div className="mt-auto">
+                    <span className="font-semibold text-primary">{item.price} Br</span>
                   </div>
                 </div>
               </div>
