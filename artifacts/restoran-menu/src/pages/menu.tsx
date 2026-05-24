@@ -172,7 +172,7 @@ export default function MenuPage() {
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-border/40 backdrop-blur-xl bg-background/95">
         {/* Logo Banner */}
-        <div className="relative w-full flex flex-col items-center justify-center py-8 px-6 overflow-hidden" style={{minHeight: "160px"}}>
+        <div className="relative w-full flex flex-col items-center justify-center py-5 px-6 overflow-hidden" style={{minHeight: "110px"}}>
           {/* Background image */}
           <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: "url('/images/banner-bg.png')"}} />
           {/* Dark overlay */}
@@ -180,19 +180,14 @@ export default function MenuPage() {
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C1440E]/60 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C1440E]/60 to-transparent" />
 
-          {/* Arabic decorative line */}
-          <p className="text-[#C1440E]/70 text-xs tracking-[0.3em] uppercase font-medium mb-2">مطعم</p>
+          {/* Arabic top label */}
+          <p className="relative text-[#C1440E]/80 text-[10px] tracking-[0.35em] font-bold mb-1">مطعم</p>
 
           {/* Restaurant name */}
-          <h1 className="font-serif text-4xl font-bold text-white tracking-wider drop-shadow-lg">Al Risala</h1>
-          <p className="text-[#C1440E] text-sm font-medium tracking-[0.25em] mt-1 uppercase">الرسالة</p>
+          <h1 className="relative font-serif text-3xl font-bold text-white tracking-[0.15em] uppercase drop-shadow-lg">AL-RISALA</h1>
 
-          {/* Decorative divider */}
-          <div className="flex items-center gap-3 mt-3">
-            <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#C1440E]/60" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#C1440E]" />
-            <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#C1440E]/60" />
-          </div>
+          {/* Arabic subtitle */}
+          <p className="relative text-[#C1440E] text-sm font-bold tracking-[0.3em] mt-1">الرسالة</p>
 
           {/* Language button */}
           <div className="absolute top-4 right-4">
