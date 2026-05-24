@@ -235,19 +235,13 @@ export default function MenuPage() {
 
       {/* Menu Grid */}
       <main className="flex-1 px-4 py-6 overflow-y-auto pb-32 bg-[#F8F5F2]">
-        <motion.div 
-          layout
+        <div
+          key={activeCategory}
           className="grid grid-cols-2 gap-4"
         >
-          <AnimatePresence mode="popLayout">
-            {filteredItems.map((item) => (
-              <motion.div
+          {filteredItems.map((item) => (
+              <div
                 key={item.id}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.12 }}
                 className="group flex flex-col bg-card rounded-[1.25rem] overflow-hidden shadow-sm border border-border/40 hover:shadow-md transition-shadow relative"
               >
                 <div className="relative aspect-square overflow-hidden bg-muted">
@@ -284,10 +278,9 @@ export default function MenuPage() {
                     </button>
                   </div>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+              </div>
+          ))}
+        </div>
       </main>
 
       {/* Sticky Bottom Bar */}
