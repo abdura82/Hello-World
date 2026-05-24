@@ -172,7 +172,7 @@ export default function MenuPage() {
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-border/40 backdrop-blur-xl bg-background/95">
         {/* Logo Banner */}
-        <div className="relative w-full flex flex-col items-center justify-center py-5 px-6 overflow-hidden" style={{minHeight: "110px"}}>
+        <div className="relative w-full flex flex-col items-center justify-center py-8 px-6 overflow-hidden" style={{minHeight: "160px"}}>
           {/* Background image */}
           <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: "url('/images/banner-bg.png')"}} />
           {/* Dark overlay */}
