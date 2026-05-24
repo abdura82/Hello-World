@@ -275,7 +275,7 @@ export default function MenuPage() {
                     {getLocalized(item.description, lang)}
                   </p>
                   <div className="mt-auto flex items-center justify-between">
-                    <span className="font-semibold text-primary">₺{item.price}</span>
+                    <span className="font-semibold text-primary">Br {item.price}</span>
                     <button 
                       onClick={() => addToCart(item.id)}
                       className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors"
@@ -350,7 +350,7 @@ export default function MenuPage() {
                         <img src={item.image} alt={getLocalized(item.name, lang)} className="w-16 h-16 rounded-xl object-cover" />
                         <div className="flex-1">
                           <h4 className="font-bold text-sm">{getLocalized(item.name, lang)}</h4>
-                          <p className="text-primary font-semibold text-sm">₺{item.price * qty}</p>
+                          <p className="text-primary font-semibold text-sm">Br {item.price * qty}</p>
                         </div>
                         <div className="flex items-center gap-3 bg-secondary rounded-full p-1">
                           <button onClick={() => removeFromCart(id)} className="w-7 h-7 rounded-full bg-background flex items-center justify-center shadow-sm">
@@ -371,7 +371,7 @@ export default function MenuPage() {
                 <div className="p-6 bg-background border-t border-border/40 sticky bottom-0">
                   <div className="flex justify-between items-center mb-4">
                     <span className="text-muted-foreground font-medium">Toplam</span>
-                    <span className="font-serif text-2xl font-bold text-foreground">₺{cartTotalPrice}</span>
+                    <span className="font-serif text-2xl font-bold text-foreground">Br {cartTotalPrice}</span>
                   </div>
                   <button 
                     onClick={() => createOrder.mutate()}

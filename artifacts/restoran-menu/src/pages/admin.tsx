@@ -424,7 +424,7 @@ function MenuManager({ menu, categories, token }: { menu: MenuItem[], categories
                   <p className="text-xs text-slate-500 truncate">{categories.find(c => c.id === item.category)?.name?.tr || item.category}</p>
                 </div>
                 <div className="px-4 text-right">
-                  <p className="font-bold text-slate-900">₺{item.price}</p>
+                  <p className="font-bold text-slate-900">Br {item.price}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => openEdit(item)} className="p-2 text-slate-400 hover:text-slate-900 transition-colors rounded-lg hover:bg-slate-100">
@@ -506,7 +506,7 @@ function MenuForm({ item, categories, token, onClose }: { item: MenuItem | null,
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Fiyat (₺)</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Fiyat (Br)</label>
               <input 
                 type="number" 
                 min="0"
