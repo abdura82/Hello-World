@@ -170,33 +170,45 @@ export default function MenuPage() {
   return (
     <div className="min-h-[100dvh] bg-background max-w-[430px] mx-auto w-full flex flex-col relative shadow-2xl shadow-foreground/5 md:my-4 md:rounded-[2rem] overflow-hidden border border-border/50">
       {/* Header */}
-      <header className="px-6 pt-8 pb-6 bg-background sticky top-0 z-20 border-b border-border/40 backdrop-blur-xl bg-background/90">
-        <div className="flex justify-between items-center mb-6">
-          <img src="/logo.png" alt="Sofra Logo" className="h-20 object-contain drop-shadow-sm" />
-          
-          <div className="relative">
+      <header className="sticky top-0 z-20 border-b border-border/40 backdrop-blur-xl bg-background/95">
+        {/* Logo Banner */}
+        <div className="relative w-full bg-[#1a0a00] flex flex-col items-center justify-center py-8 px-6 overflow-hidden">
+          {/* Decorative background pattern */}
+          <div className="absolute inset-0 opacity-10" style={{backgroundImage: "repeating-linear-gradient(45deg, #C1440E 0px, #C1440E 1px, transparent 0px, transparent 50%)", backgroundSize: "20px 20px"}} />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C1440E]/60 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C1440E]/60 to-transparent" />
+
+          {/* Arabic decorative line */}
+          <p className="text-[#C1440E]/70 text-xs tracking-[0.3em] uppercase font-medium mb-2">مطعم</p>
+
+          {/* Restaurant name */}
+          <h1 className="font-serif text-4xl font-bold text-white tracking-wider drop-shadow-lg">Al Risala</h1>
+          <p className="text-[#C1440E] text-sm font-medium tracking-[0.25em] mt-1 uppercase">الرسالة</p>
+
+          {/* Decorative divider */}
+          <div className="flex items-center gap-3 mt-3">
+            <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#C1440E]/60" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#C1440E]" />
+            <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#C1440E]/60" />
+          </div>
+
+          {/* Language button */}
+          <div className="absolute top-4 right-4">
             <button
               onClick={() => {
                 const order: Lang[] = ["tr", "en", "or", "am"];
                 setLang(order[(order.indexOf(lang) + 1) % order.length]);
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-secondary/60 hover:bg-secondary border border-border/50 rounded-full text-xs font-bold uppercase text-foreground transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full text-xs font-bold uppercase text-white transition-colors"
             >
               <span className="w-4 text-center">{lang === "tr" ? "🇹🇷" : lang === "en" ? "🇬🇧" : lang === "or" ? "🇪🇹" : "🇪🇹"}</span>
               <span>{lang}</span>
             </button>
           </div>
         </div>
-        
-        <div className="flex items-start justify-between mb-6">
-          <div>
-            <h1 className="font-serif text-3xl font-bold text-primary tracking-tight">Sofra</h1>
-            <p className="text-muted-foreground text-sm mt-1 font-medium tracking-wide">Menü</p>
-          </div>
-        </div>
 
         {/* Category Tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-2 -mx-6 px-6 no-scrollbar snap-x">
+        <div className="flex gap-2 overflow-x-auto py-3 px-6 no-scrollbar snap-x bg-background">
           {allTabs.map((category) => {
             const isActive = activeCategory === category.id;
             return (
